@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Register | Find My Petz</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+
+<style>
+.register-page{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(135deg,#ff7a18,#ffb347);
+}
+
+.register-card{
+  width:420px;
+  background:white;
+  padding:40px;
+  border-radius:25px;
+  box-shadow:0 30px 80px rgba(0,0,0,.25);
+  animation:fadeIn .6s ease;
+}
+
+.register-card h2{
+  margin-bottom:25px;
+  text-align:center;
+}
+
+.register-card input{
+  width:100%;
+  padding:14px;
+  margin:10px 0;
+  border-radius:12px;
+  border:1px solid #ddd;
+}
+
+.register-card input:focus{
+  outline:none;
+  border-color:#ff7a18;
+  box-shadow:0 0 0 3px rgba(255,122,24,.2);
+}
+
+.register-btn{
+  width:100%;
+  padding:14px;
+  margin-top:15px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(45deg,#ff7a18,#ffb347);
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.success-msg{
+  margin-top:20px;
+  padding:15px;
+  background:#e8fff3;
+  color:#1a7f5a;
+  border-radius:12px;
+  text-align:center;
+  display:none;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body class="register-page">
+
+<div class="register-card">
+
+  <h2>Create Your Account 🐾</h2>
+
+  <input type="text" id="name" placeholder="Full Name">
+  <input type="email" id="email" placeholder="Email">
+  <input type="password" id="password" placeholder="Create Password">
+  <input type="tel" id="mobile" placeholder="Mobile Number">
+
+  <button class="register-btn" onclick="registerUser()">
+    Register
+  </button>
+
+  <div class="success-msg" id="successBox">
+    ✅ Account Created Successfully! Redirecting...
+  </div>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const isGoogle = localStorage.getItem("googleUser");
+
+  if(isGoogle){
+    document.getElementById("email").value = "googleuser@gmail.com";
+    document.getElementById("email").readOnly = true;
+  }
+});
+
+function registerUser(){
+
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value.trim();
+  const mobile = document.getElementById("mobile").value.trim();
+
+  if(!name || !email || !password || !mobile){
+    alert("Please fill all fields");
+    return;
+  }
+
+  localStorage.setItem("userName", name);
+  localStorage.setItem("userEmail", email);
+
+  document.getElementById("successBox").style.display="block";
+
+  setTimeout(()=>{
+    localStorage.removeItem("googleUser");
+    window.location.href="index.html";
+  },2000);
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login | Find My Petz</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="login-page">
+
+<div class="login-container">
+
+  <div class="login-left">
+    <h1 id="sideTitle">Welcome Back 🐾</h1>
+    <p id="sideText">
+      Login to manage your missing pet campaigns, view reports,
+      and connect with people who spotted your pet.
+    </p>
+  </div>
+
+  <div class="login-right">
+
+    <div class="login-form" id="loginForm">
+      <h2>Login</h2>
+
+      <input type="email" placeholder="Email address">
+      <input type="password" placeholder="Password">
+
+      <button class="cta">Login</button>
+
+      <p class="or">or</p>
+
+      <button class="google-btn" onclick="goToRegister()">Continue with Google</button>
+
+
+      <p class="signup-text">
+        Don’t have an account?
+        <a href="#" onclick="showSignup()">Create account</a>
+      </p>
+    </div>
+
+    <div class="login-form hidden" id="signupForm">
+      <h2>Create Account</h2>
+
+      <input type="text" placeholder="Full Name">
+      <input type="email" placeholder="Email address">
+      <input type="password" placeholder="Password">
+      <input type="password" placeholder="Confirm Password">
+
+      <button class="cta">Create Account</button>
+
+      <p class="signup-text">
+        Already have an account?
+        <a href="#" onclick="showLogin()">Login</a>
+      </p>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+function goToRegister(){
+
+  localStorage.setItem("googleUser", "true");
+  window.location.href = "register.html";
+}
+function showSignup(){
+  document.getElementById("loginForm").classList.add("hidden");
+  document.getElementById("signupForm").classList.remove("hidden");
+  document.getElementById("sideTitle").innerText = "Join Find My Petz 🐾";
+  document.getElementById("sideText").innerText =
+    "Create an account to report your missing pet, run ads and track campaign updates.";
+}
+
+function showLogin(){
+  document.getElementById("signupForm").classList.add("hidden");
+  document.getElementById("loginForm").classList.remove("hidden");
+  document.getElementById("sideTitle").innerText = "Welcome Back 🐾";
+  document.getElementById("sideText").innerText =
+    "Login to manage your missing pet campaigns, view reports, and connect with people who spotted your pet.";
+}
+
+function goToPayment(method){
+
+  const plan = localStorage.getItem("plan");
+  const amount = localStorage.getItem("amount");
+
+  if(!plan || !amount){
+    alert("Please select a plan first");
+    return;
+  }
+
+  localStorage.setItem("paymentMethod", method);
+
+  if(method === "upi"){
+    window.location.href = "upi.html";
+  }
+  if(method === "credit"){
+    window.location.href = "credit.html";
+  }
+  if(method === "debit"){
+    window.location.href = "debit.html";
+  }
+  if(method === "netbanking"){
+    window.location.href = "netbanking.html";
+  }
+}
+
+</script>
+
+</body>
+</html>

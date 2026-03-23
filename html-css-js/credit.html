@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Credit Card Payment</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="payment-page">
+
+<section class="section">
+
+<h2>Credit Card Payment 💳</h2>
+
+<div class="payment-card">
+
+<input type="text" placeholder="Card Holder Name">
+<input type="text" placeholder="Card Number">
+<input type="text" placeholder="Expiry (MM/YY)">
+<input type="password" placeholder="CVV">
+
+<button class="cta full" onclick="successPay()">Pay Now</button>
+
+</div>
+
+</section>
+
+<script>
+function successPay(){
+  const plan = localStorage.getItem("plan");
+  const amount = localStorage.getItem("amount");
+
+  alert("✅ Payment Successful!\n\nPlan: "+plan+"\nAmount: ₹"+amount);
+
+  localStorage.clear();
+  window.location.href="index.html";
+}
+</script>
+
+</body>
+</html>

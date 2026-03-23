@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Adopt Pet | FindMyPetBuddy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+
+<style>
+.adopt-form-section{
+  padding-top:140px;
+  padding-bottom:80px;
+}
+
+.adopt-box{
+  max-width:700px;
+  margin:auto;
+  background:white;
+  padding:40px;
+  border-radius:30px;
+  box-shadow:0 30px 60px rgba(0,0,0,.12);
+}
+
+.adopt-box h2{
+  text-align:center;
+  margin-bottom:20px;
+}
+
+.pet-summary{
+  background:#f4f8ff;
+  padding:20px;
+  border-radius:20px;
+  margin-bottom:30px;
+}
+
+.pet-summary p{
+  margin:5px 0;
+  font-weight:500;
+}
+
+.adopt-box input,
+.adopt-box textarea{
+  width:100%;
+  padding:14px;
+  border-radius:12px;
+  border:1px solid #ddd;
+  margin-bottom:15px;
+}
+
+.confirm-box{
+  background:#e8fff3;
+  padding:20px;
+  border-radius:20px;
+  text-align:center;
+  font-weight:600;
+  display:none;
+  color:#1a7f5a;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🐾 FindMyPetBuddy</div>
+</header>
+
+<section class="adopt-form-section">
+
+  <div class="adopt-box">
+
+    <h2>Adoption Details 🐾</h2>
+
+    <div class="pet-summary">
+      <p><strong>Pet Name:</strong> <span id="petName"></span></p>
+      <p><strong>Type:</strong> <span id="petType"></span></p>
+      <p><strong>Age:</strong> <span id="petAge"></span></p>
+      <p><strong>Character:</strong> <span id="petTrait"></span></p>
+    </div>
+
+    <input type="text" id="userName" placeholder="Your Full Name">
+    <input type="email" id="userEmail" placeholder="Your Email">
+    <input type="tel" id="userPhone" placeholder="Mobile Number">
+    <textarea rows="4" id="reason"
+      placeholder="Why do you want to adopt this pet?"></textarea>
+
+    <button class="cta full" id="confirmAdopt">
+      Confirm Adoption
+    </button>
+
+    <div class="confirm-box" id="successBox">
+      🎉 Adoption Request Sent Successfully!  
+      Our team will contact you soon 🐾
+    </div>
+
+  </div>
+
+</section>
+
+<script>
+
+document.getElementById("petName").innerText =
+  localStorage.getItem("adoptName");
+
+document.getElementById("petType").innerText =
+  localStorage.getItem("adoptType");
+
+document.getElementById("petAge").innerText =
+  localStorage.getItem("adoptAge");
+
+document.getElementById("petTrait").innerText =
+  localStorage.getItem("adoptTrait");
+
+// Confirm button
+document.getElementById("confirmAdopt")
+.addEventListener("click", ()=>{
+
+  const name = document.getElementById("userName").value;
+  const email = document.getElementById("userEmail").value;
+  const phone = document.getElementById("userPhone").value;
+  const reason = document.getElementById("reason").value;
+
+  if(!name || !email || !phone || !reason){
+    alert("Please fill all details 🐾");
+    return;
+  }
+
+  document.getElementById("successBox").style.display="block";
+
+  localStorage.removeItem("adoptName");
+  localStorage.removeItem("adoptType");
+  localStorage.removeItem("adoptAge");
+  localStorage.removeItem("adoptTrait");
+
+});
+</script>
+
+</body>
+</html>

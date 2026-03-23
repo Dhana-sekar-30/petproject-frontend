@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Find My Petz</title>
+  <link rel="icon" type="image/png" href="asset/Cute Dog HD Backgrounds Computer.jpg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">🐾 FindMyPetBuddy</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#how">How It Works</a>
+    <a href="adopt.html">Adopt a Pet</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact">Contact</a>
+    <button class="login" onclick="window.location.href='login.html'">
+  Login
+</button>
+
+  </nav>
+</header>
+
+<section id="home" class="hero">
+  <div class="hero-content">
+    <h1>Helping You Reunite With Your Lost Pet</h1>
+    <p>Hyper-local social media ads to find dogs, cats & other pets faster</p>
+    <button class="cta" id="startRecoveryBtn">Start Recovery</button>
+  </div>
+</section>
+
+<section id="pet-details" class="section">
+  <h2>Report Your Missing Pet</h2>
+  <p class="sub-text">
+    Share your pet details. We will run hyper-local digital ads around the
+    missing location to help people identify and contact you.
+  </p>
+
+  <div class="pet-form">
+
+    
+    <div class="form-group">
+      <label>Pet Type</label>
+      <div class="pet-type">
+        <label>
+          <input type="radio" name="petType" value="Dog">
+          🐶 Dog
+        </label>
+
+        <label>
+          <input type="radio" name="petType" value="Cat">
+          🐱 Cat
+        </label>
+
+        <label>
+          <input type="radio" name="petType" value="Other">
+          🐾 Other Pet
+        </label>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Pet Name</label>
+      <input type="text" placeholder="Enter your pet's name">
+    </div>
+
+
+    <div class="form-group">
+      <label>Pet Description</label>
+      <textarea rows="4" placeholder="Color, breed, age, special marks, behaviour..."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Upload Pet Images</label>
+      <input type="file" accept="image/*" multiple>
+      <small>You can upload 2 to 5 images for better visibility</small>
+    </div>
+
+   
+    <div class="form-group">
+      <label>Last Seen Location</label>
+      <input type="text" placeholder="Area / Street / Landmark">
+    </div>
+    <button class="cta" id="runAdsBtn">Run Ads Near My Pet’s Missing Area</button>
+
+  </div>
+</section>
+
+
+<section class="gallery">
+  <img src="asset/Cute Dog HD Backgrounds Computer.jpg">
+  <img src="asset/download (2).jpg">
+  <img src="https://images.unsplash.com/photo-1517849845537-4d257902454a">
+  <img src="https://images.unsplash.com/photo-1601758125946-6ec2ef64daf8">
+  <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b">
+</section>
+
+<section id="services" class="section">
+  <h2>Our Services</h2>
+  <div class="cards">
+    <div class="card">📍 Hyper-Local Awareness Ads</div>
+    <div class="card">🎯 Geo-Targeted Campaigns</div>
+    <div class="card">📢 Facebook & Instagram Promotion</div>
+    <div class="card">💬 Direct Messages From Locals</div>
+    <div class="card">📊 Detailed Campaign Report</div>
+  </div>
+</section>
+
+<section id="how" class="section alt">
+  <h2>How We Work</h2>
+  <ul class="timeline">
+    <li>Pet details collected</li>
+    <li>Local ad creatives designed</li>
+    <li>Ads shown near missing area</li>
+    <li>People contact you directly</li>
+    <li>Campaign report delivered</li>
+  </ul>
+</section>
+
+<section id="pricing" class="section">
+  <h2>Plans & Payment</h2>
+
+  <div class="pricing">
+
+    <div class="price-card"
+         data-plan="Basic"
+         data-amount="999">
+      <h3>Basic</h3>
+      <p>₹999</p>
+      <span>48 hrs ads</span>
+    </div>
+
+    <div class="price-card"
+         data-plan="Advanced"
+         data-amount="1999">
+      <h3>Advanced</h3>
+      <p>₹1999</p>
+      <span>5 days ads + report</span>
+    </div>
+
+    <div class="price-card"
+         data-plan="Premium"
+         data-amount="3499">
+      <h3>Premium</h3>
+      <p>₹3499</p>
+      <span>7 days ads + priority</span>
+    </div>
+
+  </div>
+
+</section>
+
+
+<section id="contact" class="section alt">
+  <h2>Contact Us</h2>
+  <div class="contact">
+    <input type="text" placeholder="Your Name">
+    <input type="email" placeholder="Email">
+    <textarea placeholder="Message"></textarea>
+    <button class="cta">Send Message</button>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h3>Find My Petz</h3>
+      <p>India’s first hyper-local pet recovery awareness platform.</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p>📍 Chennai, India</p>
+      <p>📞 +91-6381801841</p>
+      <p>✉️ globalfindmypetz@gmail.com</p>
+    </div>
+  </div>
+  <p class="copy">© 2026 Find My Petz</p>
+</footer>
+<script>
+  
+const startBtn = document.getElementById("startRecoveryBtn");
+
+if(startBtn){
+  startBtn.addEventListener("click", () => {
+    document.getElementById("pet-details")
+      .scrollIntoView({ behavior: "smooth" });
+  });
+}
+
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>
